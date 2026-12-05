@@ -1,0 +1,9 @@
+{
+  "parent": "kaucja_mod:custom/butelkomat1",
+  "textures": {
+    "all": "kaucja_mod:block/butelkomatpng",
+    "particle": "kaucja_mod:block/butelkomatpng",
+    "0": "kaucja_mod:block/butelkomatpng"
+  },
+  "render_type": "solid"
+}

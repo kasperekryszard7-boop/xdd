@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "kaucja_mod:block/butelkomat"
+    },
+    "facing=east": {
+      "model": "kaucja_mod:block/butelkomat",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "kaucja_mod:block/butelkomat",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kaucja_mod:block/butelkomat",
+      "y": 270
+    }
+  }
+}

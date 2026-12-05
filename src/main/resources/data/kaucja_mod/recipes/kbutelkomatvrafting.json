@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["aba", "bcb", "dbd"],
+  "key": {
+    "a": { "item": "minecraft:lime_dye" },
+    "b": { "item": "minecraft:redstone" },
+    "c": { "item": "minecraft:iron_block" },
+    "d": { "item": "minecraft:black_concrete" }
+  },
+  "result": { "item": "kaucja_mod:butelkomat", "count": 1 }
+}

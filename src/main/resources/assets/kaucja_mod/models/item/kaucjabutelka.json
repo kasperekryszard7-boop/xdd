@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "kaucja_mod:item/pol_pl_kaucja-za-butelke-plastikowa-pet-jednorazowa-do-3-l-20899_1_1"
+  }
+}
