@@ -2,6 +2,7 @@ package net.mcreator.kaucjamod.procedures;
 
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 
@@ -11,23 +12,22 @@ public class ButelkomatOnBlockRightclickedProcedure {
 	public static void execute(Entity entity) {
 		if (!(entity instanceof Player _player))
 			return;
-		ItemStack kaucja = new ItemStack(KaucjaModModItems.KAUCJABUTELKA.get());
-		ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
-		// Priorytet: butelka z kaucją, potem zwykła szklana butelka. Za każdą: 1 sztabka złota.
-		if (_player.getInventory().contains(kaucja)) {
-			_player.getInventory().clearOrCountMatchingItems(p -> p.getItem() == KaucjaModModItems.KAUCJABUTELKA.get(), 1,
-					_player.inventoryMenu.getCraftSlots());
-			giveGold(_player);
-		} else if (_player.getInventory().contains(bottle)) {
-			_player.getInventory().clearOrCountMatchingItems(p -> p.getItem() == Items.GLASS_BOTTLE, 1,
-					_player.inventoryMenu.getCraftSlots());
-			giveGold(_player);
-		}
+		// Priorytet: butelka z kaucją (-> złoto), butelka z miodem (-> diament), zwykła szklana butelka (-> złoto).
+		if (exchange(_player, KaucjaModModItems.KAUCJABUTELKA.get(), Items.GOLD_INGOT))
+			return;
+		if (exchange(_player, Items.HONEY_BOTTLE, Items.DIAMOND))
+			return;
+		exchange(_player, Items.GLASS_BOTTLE, Items.GOLD_INGOT);
 	}
 
-	private static void giveGold(Player player) {
-		ItemStack gold = new ItemStack(Items.GOLD_INGOT);
-		if (!player.addItem(gold))
-			player.drop(gold, false);
+	/** Zabiera 1 sztukę wejścia i daje 1 sztukę nagrody. Zwraca true, jeśli wymiana nastąpiła. */
+	private static boolean exchange(Player player, Item input, Item reward) {
+		if (!player.getInventory().contains(new ItemStack(input)))
+			return false;
+		player.getInventory().clearOrCountMatchingItems(p -> p.getItem() == input, 1, player.inventoryMenu.getCraftSlots());
+		ItemStack out = new ItemStack(reward);
+		if (!player.addItem(out))
+			player.drop(out, false);
+		return true;
 	}
 }
