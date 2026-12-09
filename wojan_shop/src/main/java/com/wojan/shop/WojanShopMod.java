@@ -35,6 +35,11 @@ public class WojanShopMod {
 	public static final RegistryObject<Item> WOJANEK_ITEM = ITEMS.register("wojanek",
 			() -> new WojanekItem(WOJANEK.get(), new Item.Properties().stacksTo(16)));
 
+	public static final RegistryObject<Block> BUTELKA_KAUCYJNA = BLOCKS.register("butelka_kaucyjna", ButelkaKaucyjnaBlock::new);
+
+	public static final RegistryObject<Item> BUTELKA_KAUCYJNA_ITEM = ITEMS.register("butelka_kaucyjna",
+			() -> new BlockItem(BUTELKA_KAUCYJNA.get(), new Item.Properties()));
+
 	public static final RegistryObject<Item> BLUZA = ITEMS.register("bluza", () -> new Item(new Item.Properties()));
 
 	public static final RegistryObject<CreativeModeTab> TAB = TABS.register("wojan_shop",
@@ -43,6 +48,7 @@ public class WojanShopMod {
 					.displayItems((parameters, output) -> {
 						output.accept(TAPETA_ITEM.get());
 						output.accept(WOJANEK_ITEM.get());
+						output.accept(BUTELKA_KAUCYJNA_ITEM.get());
 						output.accept(BLUZA.get());
 					}).build());
 
