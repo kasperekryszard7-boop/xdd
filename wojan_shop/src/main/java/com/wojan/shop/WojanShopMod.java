@@ -30,10 +30,15 @@ public class WojanShopMod {
 	public static final RegistryObject<Item> TAPETA_ITEM = ITEMS.register("tapeta",
 			() -> new BlockItem(TAPETA.get(), new Item.Properties()));
 
+	public static final RegistryObject<Item> BLUZA = ITEMS.register("bluza", () -> new Item(new Item.Properties()));
+
 	public static final RegistryObject<CreativeModeTab> TAB = TABS.register("wojan_shop",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.wojan_shop.wojan_shop"))
 					.icon(() -> new ItemStack(TAPETA_ITEM.get()))
-					.displayItems((parameters, output) -> output.accept(TAPETA_ITEM.get())).build());
+					.displayItems((parameters, output) -> {
+						output.accept(TAPETA_ITEM.get());
+						output.accept(BLUZA.get());
+					}).build());
 
 	public WojanShopMod() {
 		IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
