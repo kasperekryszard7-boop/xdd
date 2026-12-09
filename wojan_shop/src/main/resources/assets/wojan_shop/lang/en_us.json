@@ -1,5 +1,6 @@
 {
   "item_group.wojan_shop.wojan_shop": "WOJAN SHOP",
   "block.wojan_shop.tapeta": "{WOJAN SHOP} tapeta na ścianę",
-  "item.wojan_shop.bluza": "{WOJAN SHOP} bluza Wojan Team"
+  "item.wojan_shop.bluza": "{WOJAN SHOP} bluza Wojan Team",
+  "block.wojan_shop.wojanek": "wojanek-truskawka malina"
 }

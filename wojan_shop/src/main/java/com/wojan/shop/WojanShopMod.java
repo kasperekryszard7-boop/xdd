@@ -30,6 +30,11 @@ public class WojanShopMod {
 	public static final RegistryObject<Item> TAPETA_ITEM = ITEMS.register("tapeta",
 			() -> new BlockItem(TAPETA.get(), new Item.Properties()));
 
+	public static final RegistryObject<Block> WOJANEK = BLOCKS.register("wojanek", WojanekBlock::new);
+
+	public static final RegistryObject<Item> WOJANEK_ITEM = ITEMS.register("wojanek",
+			() -> new WojanekItem(WOJANEK.get(), new Item.Properties().stacksTo(16)));
+
 	public static final RegistryObject<Item> BLUZA = ITEMS.register("bluza", () -> new Item(new Item.Properties()));
 
 	public static final RegistryObject<CreativeModeTab> TAB = TABS.register("wojan_shop",
@@ -37,6 +42,7 @@ public class WojanShopMod {
 					.icon(() -> new ItemStack(TAPETA_ITEM.get()))
 					.displayItems((parameters, output) -> {
 						output.accept(TAPETA_ITEM.get());
+						output.accept(WOJANEK_ITEM.get());
 						output.accept(BLUZA.get());
 					}).build());
 
