@@ -21,8 +21,14 @@ public class WojanekItem extends BlockItem {
 	/** Czas dzialania efektow w tickach (20 ticks = 1 s): 3 minuty. */
 	private static final int EFFECT_TICKS = 3 * 60 * 20;
 
-	public WojanekItem(Block block, Properties properties) {
+	private final int strengthAmplifier;
+	private final int speedAmplifier;
+
+	/** Amplifier 0 = poziom I, 1 = poziom II, ..., 9 = poziom X. */
+	public WojanekItem(Block block, Properties properties, int strengthAmplifier, int speedAmplifier) {
 		super(block, properties);
+		this.strengthAmplifier = strengthAmplifier;
+		this.speedAmplifier = speedAmplifier;
 	}
 
 	@Override
@@ -51,8 +57,8 @@ public class WojanekItem extends BlockItem {
 	@Override
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
 		if (!level.isClientSide) {
-			entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, EFFECT_TICKS, 1)); // Sila II
-			entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, EFFECT_TICKS, 0)); // Szybkosc I
+			entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, EFFECT_TICKS, strengthAmplifier));
+			entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, EFFECT_TICKS, speedAmplifier));
 		}
 		if (entity instanceof Player player) {
 			player.awardStat(Stats.ITEM_USED.get(this));
