@@ -18,6 +18,5 @@ public class KaucjaModModTabs {
 					.icon(() -> new ItemStack(Items.GLASS_BOTTLE)).displayItems((parameters, tabData) -> {
 						tabData.accept(KaucjaModModItems.KAUCJABUTELKA.get());
 						tabData.accept(KaucjaModModBlocks.BUTELKOMAT.get().asItem());
-						tabData.accept(KaucjaModModBlocks.CUSTOM_BLOCK.get().asItem());
 					}).withSearchBar().build());
 }
