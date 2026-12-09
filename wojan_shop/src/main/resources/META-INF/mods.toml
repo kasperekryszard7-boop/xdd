@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="Not specified"
+
+[[mods]]
+modId="wojan_shop"
+version="1.0.0"
+displayName="WOJAN SHOP"
+authors="Wojan"
+description='''Blok z tapeta na sciane.'''
+
+[[dependencies.wojan_shop]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47.3.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.wojan_shop]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

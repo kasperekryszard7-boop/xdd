@@ -1,0 +1,44 @@
+package com.wojan.shop;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+@Mod(WojanShopMod.MODID)
+public class WojanShopMod {
+	public static final String MODID = "wojan_shop";
+
+	public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MODID);
+	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
+	public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+
+	public static final RegistryObject<Block> TAPETA = BLOCKS.register("tapeta",
+			() -> new Block(BlockBehaviour.Properties.of().sound(SoundType.STONE).strength(2f, 6f)));
+
+	public static final RegistryObject<Item> TAPETA_ITEM = ITEMS.register("tapeta",
+			() -> new BlockItem(TAPETA.get(), new Item.Properties()));
+
+	public static final RegistryObject<CreativeModeTab> TAB = TABS.register("wojan_shop",
+			() -> CreativeModeTab.builder().title(Component.translatable("item_group.wojan_shop.wojan_shop"))
+					.icon(() -> new ItemStack(TAPETA_ITEM.get()))
+					.displayItems((parameters, output) -> output.accept(TAPETA_ITEM.get())).build());
+
+	public WojanShopMod() {
+		IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+		BLOCKS.register(bus);
+		ITEMS.register(bus);
+		TABS.register(bus);
+	}
+}
