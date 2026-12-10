@@ -8,7 +8,11 @@ import net.minecraft.client.KeyMapping;
 import net.minecraftforge.client.settings.KeyConflictContext;
 
 public class WojanKeys {
-	/** Domyslnie R; da sie zmienic w Opcje > Sterowanie > WOJAN SHOP. */
+	/** R: zamien pudelko w szklanke. Mozna zmienic w Opcje > Sterowanie > WOJAN SHOP. */
 	public static final KeyMapping ZAMIEN = new KeyMapping("key.wojan_shop.zamien", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
 			GLFW.GLFW_KEY_R, "key.categories.wojan_shop");
+
+	/** T: nalej wojanka do szklanki (z ekwipunku). */
+	public static final KeyMapping NALEJ = new KeyMapping("key.wojan_shop.nalej", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
+			GLFW.GLFW_KEY_T, "key.categories.wojan_shop");
 }

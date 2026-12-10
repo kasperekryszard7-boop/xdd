@@ -12,5 +12,6 @@ public class ClientModEvents {
 	@SubscribeEvent
 	public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
 		event.register(WojanKeys.ZAMIEN);
+		event.register(WojanKeys.NALEJ);
 	}
 }

@@ -7,6 +7,9 @@
   "block.wojan_shop.wojanek_multiwitamina": "wojanek-multiwitamina",
   "block.wojan_shop.szklanka_na_wojanka": "szklanka na wojanka",
   "block.wojan_shop.szklanka_wojanka": "szklanka wojanka",
-  "key.wojan_shop.zamien": "Zamień pudełko w szklankę",
-  "key.categories.wojan_shop": "WOJAN SHOP"
+  "key.categories.wojan_shop": "WOJAN SHOP",
+  "item.wojan_shop.szklanka_wojanka_truskawka": "szklanka wojanka truskawka-malina",
+  "item.wojan_shop.szklanka_wojanka_multiwitamina": "szklanka wojanka multiwitamina",
+  "key.wojan_shop.nalej": "Nalej wojanka do szklanki",
+  "key.wojan_shop.zamien": "Zamień pudełko w szklankę"
 }

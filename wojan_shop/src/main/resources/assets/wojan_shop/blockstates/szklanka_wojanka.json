@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
+    "content=empty": {
       "model": "wojan_shop:block/szklanka_wojanka"
+    },
+    "content=truskawka": {
+      "model": "wojan_shop:block/szklanka_wojanka_truskawka"
+    },
+    "content=multiwitamina": {
+      "model": "wojan_shop:block/szklanka_wojanka_multiwitamina"
     }
   }
 }

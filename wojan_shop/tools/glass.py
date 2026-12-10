@@ -136,3 +136,34 @@ def render(els, texmap, yaw=0, pitch=0, scale=26, size=(420, 420), bg=(120, 150,
                     p = tex[ty, tx]; al = p[3] / 255.0
                     if al > 0: out[py, px] = out[py, px] * (1 - al) + p[:3] * al
     return Image.fromarray(out.astype('uint8'))
+
+
+def liquid(fill=8.5, H=11.0, a_t=2.6, a_b=2.1, wall=0.4, base=1.0, NS=4, tex="#2", margin=0.07):
+    """Plyn wewnatrz szklanki: slupek osmioboczny od dna do poziomu `fill` + powierzchnia."""
+    els = []
+    FULL = [0, 0, 16, 16]
+    A = lambda y: a_b + (a_t - a_b) * (y / H)
+
+    def add(face, f, t, uv, rot=0):
+        e = {"from": [R4(v) for v in f], "to": [R4(v) for v in t],
+             "faces": {face: {"uv": [R4(v) for v in uv], "texture": tex}}}
+        if rot:
+            e["rotation"] = {"origin": [8, 8, 8], "axis": "y", "angle": rot}
+        els.append(e)
+
+    hs = (fill - base) / NS
+    for i in range(NS):
+        yb = base + i * hs; yt = yb + hs
+        a = A((yb + yt) / 2) - wall - margin; s = 2 * a * T22
+        for face, z in (("south", 8 + a), ("north", 8 - a)):
+            for rot in (0, 45, -45):
+                add(face, (8 - s / 2, yb, z), (8 + s / 2, yt, z), FULL, rot)
+        add("east", (8 + a, yb, 8 - s / 2), (8 + a, yt, 8 + s / 2), FULL)
+        add("west", (8 - a, yb, 8 - s / 2), (8 - a, yt, 8 + s / 2), FULL)
+    a = A(fill - hs / 2) - wall - margin; s = 2 * a * T22; h = (a - s / 2) / math.sqrt(2); y = fill
+    add("up", (8 - a, y, 8 - s / 2), (8 + a, y, 8 + s / 2), FULL)
+    add("up", (8 - s / 2, y, 8 - a), (8 + s / 2, y, 8 + a), FULL)
+    for ang in (45, -45):
+        add("up", (8 - s / 2, y + 0.003, 8 + a - h), (8 + s / 2, y + 0.003, 8 + a), FULL, ang)
+        add("up", (8 - s / 2, y + 0.003, 8 - a), (8 + s / 2, y + 0.003, 8 - a + h), FULL, ang)
+    return els

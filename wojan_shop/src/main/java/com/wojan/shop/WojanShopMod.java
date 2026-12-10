@@ -58,6 +58,13 @@ public class WojanShopMod {
 	public static final RegistryObject<Item> SZKLANKA_WOJANKA_ITEM = ITEMS.register("szklanka_wojanka",
 			() -> new BlockItem(SZKLANKA_WOJANKA.get(), new Item.Properties()));
 
+	/** Pelne szklanki: Sila II + Szybkosc I (truskawka-malina) oraz Sila X + Szybkosc IV (multiwitamina). */
+	public static final RegistryObject<Item> SZKLANKA_TRUSKAWKA_ITEM = ITEMS.register("szklanka_wojanka_truskawka",
+			() -> new SzklankaItem(SZKLANKA_WOJANKA.get(), new Item.Properties().stacksTo(1), SzklankaWojankaBlock.Content.TRUSKAWKA, 1, 0));
+
+	public static final RegistryObject<Item> SZKLANKA_MULTIWITAMINA_ITEM = ITEMS.register("szklanka_wojanka_multiwitamina",
+			() -> new SzklankaItem(SZKLANKA_WOJANKA.get(), new Item.Properties().stacksTo(1), SzklankaWojankaBlock.Content.MULTIWITAMINA, 9, 3));
+
 	public static final RegistryObject<Item> BLUZA = ITEMS.register("bluza", () -> new Item(new Item.Properties()));
 
 	public static final RegistryObject<CreativeModeTab> TAB = TABS.register("wojan_shop",
@@ -70,6 +77,8 @@ public class WojanShopMod {
 						output.accept(BUTELKA_KAUCYJNA_ITEM.get());
 						output.accept(SZKLANKA_NA_WOJANKA_ITEM.get());
 						output.accept(SZKLANKA_WOJANKA_ITEM.get());
+						output.accept(SZKLANKA_TRUSKAWKA_ITEM.get());
+						output.accept(SZKLANKA_MULTIWITAMINA_ITEM.get());
 						output.accept(BLUZA.get());
 					}).build());
 

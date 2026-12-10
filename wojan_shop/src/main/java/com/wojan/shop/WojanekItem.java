@@ -31,6 +31,12 @@ public class WojanekItem extends BlockItem {
 		this.speedAmplifier = speedAmplifier;
 	}
 
+	/** Sila i Szybkosc na 3 minuty (amplifier 0 = poziom I). */
+	public static void giveEffects(LivingEntity entity, int strengthAmplifier, int speedAmplifier) {
+		entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, EFFECT_TICKS, strengthAmplifier));
+		entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, EFFECT_TICKS, speedAmplifier));
+	}
+
 	@Override
 	public InteractionResult useOn(UseOnContext context) {
 		Player player = context.getPlayer();
@@ -56,10 +62,8 @@ public class WojanekItem extends BlockItem {
 
 	@Override
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-		if (!level.isClientSide) {
-			entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, EFFECT_TICKS, strengthAmplifier));
-			entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, EFFECT_TICKS, speedAmplifier));
-		}
+		if (!level.isClientSide)
+			giveEffects(entity, strengthAmplifier, speedAmplifier);
 		if (entity instanceof Player player) {
 			player.awardStat(Stats.ITEM_USED.get(this));
 			if (!player.getAbilities().instabuild)
