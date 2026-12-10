@@ -46,6 +46,11 @@ public class WojanShopMod {
 	public static final RegistryObject<Item> WOJANEK_MULTIWITAMINA_ITEM = ITEMS.register("wojanek_multiwitamina",
 			() -> new WojanekItem(WOJANEK_MULTIWITAMINA.get(), new Item.Properties().stacksTo(16), 9, 3));
 
+	public static final RegistryObject<Block> SZKLANKA_NA_WOJANKA = BLOCKS.register("szklanka_na_wojanka", SzklankaNaWojankaBlock::new);
+
+	public static final RegistryObject<Item> SZKLANKA_NA_WOJANKA_ITEM = ITEMS.register("szklanka_na_wojanka",
+			() -> new BlockItem(SZKLANKA_NA_WOJANKA.get(), new Item.Properties()));
+
 	public static final RegistryObject<Item> BLUZA = ITEMS.register("bluza", () -> new Item(new Item.Properties()));
 
 	public static final RegistryObject<CreativeModeTab> TAB = TABS.register("wojan_shop",
@@ -56,6 +61,7 @@ public class WojanShopMod {
 						output.accept(WOJANEK_ITEM.get());
 						output.accept(WOJANEK_MULTIWITAMINA_ITEM.get());
 						output.accept(BUTELKA_KAUCYJNA_ITEM.get());
+						output.accept(SZKLANKA_NA_WOJANKA_ITEM.get());
 						output.accept(BLUZA.get());
 					}).build());
 
