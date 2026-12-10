@@ -5,5 +5,8 @@
   "block.wojan_shop.wojanek": "wojanek-truskawka malina",
   "block.wojan_shop.butelka_kaucyjna": "butelka kaucyjna",
   "block.wojan_shop.wojanek_multiwitamina": "wojanek-multiwitamina",
-  "block.wojan_shop.szklanka_na_wojanka": "szklanka na wojanka"
+  "block.wojan_shop.szklanka_na_wojanka": "szklanka na wojanka",
+  "block.wojan_shop.szklanka_wojanka": "szklanka wojanka",
+  "key.wojan_shop.zamien": "Zamień pudełko w szklankę",
+  "key.categories.wojan_shop": "WOJAN SHOP"
 }

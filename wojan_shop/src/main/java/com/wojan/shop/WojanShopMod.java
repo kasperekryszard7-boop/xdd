@@ -10,7 +10,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.eventbus.api.IEventBus;
+import com.wojan.shop.net.WojanNetwork;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -51,6 +53,11 @@ public class WojanShopMod {
 	public static final RegistryObject<Item> SZKLANKA_NA_WOJANKA_ITEM = ITEMS.register("szklanka_na_wojanka",
 			() -> new BlockItem(SZKLANKA_NA_WOJANKA.get(), new Item.Properties()));
 
+	public static final RegistryObject<Block> SZKLANKA_WOJANKA = BLOCKS.register("szklanka_wojanka", SzklankaWojankaBlock::new);
+
+	public static final RegistryObject<Item> SZKLANKA_WOJANKA_ITEM = ITEMS.register("szklanka_wojanka",
+			() -> new BlockItem(SZKLANKA_WOJANKA.get(), new Item.Properties()));
+
 	public static final RegistryObject<Item> BLUZA = ITEMS.register("bluza", () -> new Item(new Item.Properties()));
 
 	public static final RegistryObject<CreativeModeTab> TAB = TABS.register("wojan_shop",
@@ -62,6 +69,7 @@ public class WojanShopMod {
 						output.accept(WOJANEK_MULTIWITAMINA_ITEM.get());
 						output.accept(BUTELKA_KAUCYJNA_ITEM.get());
 						output.accept(SZKLANKA_NA_WOJANKA_ITEM.get());
+						output.accept(SZKLANKA_WOJANKA_ITEM.get());
 						output.accept(BLUZA.get());
 					}).build());
 
@@ -70,5 +78,10 @@ public class WojanShopMod {
 		BLOCKS.register(bus);
 		ITEMS.register(bus);
 		TABS.register(bus);
+		bus.addListener(this::commonSetup);
+	}
+
+	private void commonSetup(FMLCommonSetupEvent event) {
+		event.enqueueWork(WojanNetwork::register);
 	}
 }
