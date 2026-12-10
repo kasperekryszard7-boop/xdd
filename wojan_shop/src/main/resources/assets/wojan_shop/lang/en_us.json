@@ -11,5 +11,8 @@
   "item.wojan_shop.szklanka_wojanka_truskawka": "szklanka wojanka truskawka-malina",
   "item.wojan_shop.szklanka_wojanka_multiwitamina": "szklanka wojanka multiwitamina",
   "key.wojan_shop.nalej": "Nalej wojanka do szklanki",
-  "key.wojan_shop.zamien": "Zamień pudełko w szklankę"
+  "key.wojan_shop.zamien": "Zamień pudełko w szklankę",
+  "key.wojan_shop.rzuc": "Rzuć szklankę",
+  "key.wojan_shop.wylej": "Wylej wojanka ze szklanki",
+  "entity.wojan_shop.thrown_glass": "Rzucona szklanka"
 }

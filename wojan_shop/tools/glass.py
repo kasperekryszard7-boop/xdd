@@ -155,11 +155,13 @@ def liquid(fill=8.5, H=11.0, a_t=2.6, a_b=2.1, wall=0.4, base=1.0, NS=4, tex="#2
     for i in range(NS):
         yb = base + i * hs; yt = yb + hs
         a = A((yb + yt) / 2) - wall - margin; s = 2 * a * T22
+        v0 = 16.0 - (yt - base) / (fill - base) * 16.0; v1 = v0 + 16.0 / NS
+        SV = [0, v0, 16, v1]
         for face, z in (("south", 8 + a), ("north", 8 - a)):
             for rot in (0, 45, -45):
-                add(face, (8 - s / 2, yb, z), (8 + s / 2, yt, z), FULL, rot)
-        add("east", (8 + a, yb, 8 - s / 2), (8 + a, yt, 8 + s / 2), FULL)
-        add("west", (8 - a, yb, 8 - s / 2), (8 - a, yt, 8 + s / 2), FULL)
+                add(face, (8 - s / 2, yb, z), (8 + s / 2, yt, z), SV, rot)
+        add("east", (8 + a, yb, 8 - s / 2), (8 + a, yt, 8 + s / 2), SV)
+        add("west", (8 - a, yb, 8 - s / 2), (8 - a, yt, 8 + s / 2), SV)
     a = A(fill - hs / 2) - wall - margin; s = 2 * a * T22; h = (a - s / 2) / math.sqrt(2); y = fill
     add("up", (8 - a, y, 8 - s / 2), (8 + a, y, 8 + s / 2), FULL)
     add("up", (8 - s / 2, y, 8 - a), (8 + s / 2, y, 8 + a), FULL)

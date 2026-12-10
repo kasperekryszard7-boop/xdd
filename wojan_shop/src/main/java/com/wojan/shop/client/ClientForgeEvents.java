@@ -4,6 +4,7 @@ import org.lwjgl.glfw.GLFW;
 
 import com.wojan.shop.PourLogic;
 import com.wojan.shop.WojanShopMod;
+import com.wojan.shop.net.GlassActionPacket;
 import com.wojan.shop.net.PourPacket;
 import com.wojan.shop.net.RKeyPacket;
 import com.wojan.shop.net.WojanNetwork;
@@ -47,6 +48,14 @@ public class ClientForgeEvents {
 		Minecraft mc = Minecraft.getInstance();
 		while (WojanKeys.NALEJ.consumeClick()) {
 			// nalewanie obsluzone w onKey
+		}
+		while (WojanKeys.RZUC.consumeClick()) {
+			if (mc.player != null && mc.screen == null)
+				WojanNetwork.CHANNEL.sendToServer(new GlassActionPacket(GlassActionPacket.THROW));
+		}
+		while (WojanKeys.WYLEJ.consumeClick()) {
+			if (mc.player != null && mc.screen == null)
+				WojanNetwork.CHANNEL.sendToServer(new GlassActionPacket(GlassActionPacket.SPILL));
 		}
 		while (WojanKeys.ZAMIEN.consumeClick()) {
 			if (mc.player != null && mc.screen == null)

@@ -1,6 +1,8 @@
 package com.wojan.shop;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -24,6 +26,7 @@ public class WojanShopMod {
 
 	public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MODID);
 	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
+	public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MODID);
 	public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
 	public static final RegistryObject<Block> TAPETA = BLOCKS.register("tapeta",
@@ -65,6 +68,10 @@ public class WojanShopMod {
 	public static final RegistryObject<Item> SZKLANKA_MULTIWITAMINA_ITEM = ITEMS.register("szklanka_wojanka_multiwitamina",
 			() -> new SzklankaItem(SZKLANKA_WOJANKA.get(), new Item.Properties().stacksTo(1), SzklankaWojankaBlock.Content.MULTIWITAMINA, 9, 3));
 
+	public static final RegistryObject<EntityType<ThrownGlass>> THROWN_GLASS = ENTITIES.register("thrown_glass",
+			() -> EntityType.Builder.<ThrownGlass>of(ThrownGlass::new, MobCategory.MISC).sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10)
+					.build("thrown_glass"));
+
 	public static final RegistryObject<Item> BLUZA = ITEMS.register("bluza", () -> new Item(new Item.Properties()));
 
 	public static final RegistryObject<CreativeModeTab> TAB = TABS.register("wojan_shop",
@@ -86,6 +93,7 @@ public class WojanShopMod {
 		IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 		BLOCKS.register(bus);
 		ITEMS.register(bus);
+		ENTITIES.register(bus);
 		TABS.register(bus);
 		bus.addListener(this::commonSetup);
 	}
