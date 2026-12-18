@@ -2,6 +2,8 @@ package com.wojan.shop.client;
 
 import org.lwjgl.glfw.GLFW;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import com.wojan.shop.PourLogic;
 import com.wojan.shop.WojanShopMod;
 import com.wojan.shop.net.GlassActionPacket;
@@ -22,6 +24,7 @@ import net.minecraftforge.fml.common.Mod;
 public class ClientForgeEvents {
 	/** T jest domyslnie klawiszem czatu. Gdy T nalewa wojanka, tymczasowo blokujemy otwarcie czatu. */
 	private static boolean suppressChat = false;
+	private static int holdTicks = 0;
 
 	@SubscribeEvent
 	public static void onKey(InputEvent.Key event) {
@@ -46,6 +49,15 @@ public class ClientForgeEvents {
 			return;
 		suppressChat = false;
 		Minecraft mc = Minecraft.getInstance();
+		// przytrzymane T: kolejne porcje co 6 tickow (pierwsza leci od razu po nacisnieciu, w onKey)
+		if (mc.player != null && mc.screen == null && InputConstants.isKeyDown(mc.getWindow().getWindow(), WojanKeys.NALEJ.getKey().getValue())
+				&& PourLogic.canPour(mc.player)) {
+			holdTicks++;
+			if (holdTicks % 6 == 0)
+				WojanNetwork.CHANNEL.sendToServer(new PourPacket());
+		} else {
+			holdTicks = 0;
+		}
 		while (WojanKeys.NALEJ.consumeClick()) {
 			// nalewanie obsluzone w onKey
 		}

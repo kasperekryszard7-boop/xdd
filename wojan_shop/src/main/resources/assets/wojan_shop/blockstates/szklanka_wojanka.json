@@ -3,11 +3,29 @@
     "content=empty": {
       "model": "wojan_shop:block/szklanka_wojanka"
     },
-    "content=truskawka": {
-      "model": "wojan_shop:block/szklanka_wojanka_truskawka"
+    "content=truskawka,level=1": {
+      "model": "wojan_shop:block/szklanka_wojanka_truskawka_1"
     },
-    "content=multiwitamina": {
-      "model": "wojan_shop:block/szklanka_wojanka_multiwitamina"
+    "content=truskawka,level=2": {
+      "model": "wojan_shop:block/szklanka_wojanka_truskawka_2"
+    },
+    "content=truskawka,level=3": {
+      "model": "wojan_shop:block/szklanka_wojanka_truskawka_3"
+    },
+    "content=truskawka,level=4": {
+      "model": "wojan_shop:block/szklanka_wojanka_truskawka_4"
+    },
+    "content=multiwitamina,level=1": {
+      "model": "wojan_shop:block/szklanka_wojanka_multiwitamina_1"
+    },
+    "content=multiwitamina,level=2": {
+      "model": "wojan_shop:block/szklanka_wojanka_multiwitamina_2"
+    },
+    "content=multiwitamina,level=3": {
+      "model": "wojan_shop:block/szklanka_wojanka_multiwitamina_3"
+    },
+    "content=multiwitamina,level=4": {
+      "model": "wojan_shop:block/szklanka_wojanka_multiwitamina_4"
     }
   }
 }

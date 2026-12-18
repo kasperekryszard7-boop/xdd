@@ -25,7 +25,7 @@ public class PourPacket {
 		c.enqueueWork(() -> {
 			ServerPlayer player = c.getSender();
 			if (player != null)
-				PourLogic.pour(player);
+				PourLogic.pourStep(player);
 		});
 		c.setPacketHandled(true);
 	}

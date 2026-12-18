@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -36,16 +37,18 @@ public class SzklankaWojankaBlock extends Block {
 	}
 
 	public static final EnumProperty<Content> CONTENT = EnumProperty.create("content", Content.class);
+	/** Poziom napelnienia 1-4 (cwiartki szklanki); dla pustej szklanki bez znaczenia. */
+	public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 4);
 	private static final VoxelShape SHAPE = box(5.4, 0, 5.4, 10.6, 11, 10.6);
 
 	public SzklankaWojankaBlock() {
 		super(BlockBehaviour.Properties.of().sound(SoundType.GLASS).strength(0.3f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
-		this.registerDefaultState(this.stateDefinition.any().setValue(CONTENT, Content.EMPTY));
+		this.registerDefaultState(this.stateDefinition.any().setValue(CONTENT, Content.EMPTY).setValue(LEVEL, 4));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(CONTENT);
+		builder.add(CONTENT, LEVEL);
 	}
 
 	@Override
@@ -58,18 +61,19 @@ public class SzklankaWojankaBlock extends Block {
 		return true;
 	}
 
-	/** Prawy klik na postawionej, pelnej szklance: wypijasz ja (szklanka zostaje pusta). */
+	/** Prawy klik na postawionej, napelnionej szklance: wypijasz ja (czas dzialania zalezy od poziomu). */
 	@Override
 	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		Content content = state.getValue(CONTENT);
 		if (content == Content.EMPTY)
 			return InteractionResult.PASS;
 		if (!level.isClientSide) {
+			int ticks = state.getValue(LEVEL) * 900;
 			if (content == Content.TRUSKAWKA)
-				WojanekItem.giveEffects(player, 1, 0);
+				WojanekItem.giveEffects(player, 1, 0, ticks);
 			else
-				WojanekItem.giveEffects(player, 9, 3);
-			level.setBlock(pos, state.setValue(CONTENT, Content.EMPTY), 3);
+				WojanekItem.giveEffects(player, 9, 3, ticks);
+			level.setBlock(pos, state.setValue(CONTENT, Content.EMPTY).setValue(LEVEL, 4), 3);
 			level.playSound(null, pos, SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.8f, 1.0f);
 		}
 		return InteractionResult.sidedSuccess(level.isClientSide);

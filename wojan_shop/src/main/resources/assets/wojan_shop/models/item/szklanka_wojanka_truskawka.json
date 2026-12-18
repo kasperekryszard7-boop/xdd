@@ -1,3 +1,29 @@
 {
-  "parent": "wojan_shop:block/szklanka_wojanka_truskawka"
+  "parent": "wojan_shop:block/szklanka_wojanka_truskawka_4",
+  "overrides": [
+    {
+      "predicate": {
+        "wojan_shop:level": 0.25
+      },
+      "model": "wojan_shop:block/szklanka_wojanka_truskawka_1"
+    },
+    {
+      "predicate": {
+        "wojan_shop:level": 0.5
+      },
+      "model": "wojan_shop:block/szklanka_wojanka_truskawka_2"
+    },
+    {
+      "predicate": {
+        "wojan_shop:level": 0.75
+      },
+      "model": "wojan_shop:block/szklanka_wojanka_truskawka_3"
+    },
+    {
+      "predicate": {
+        "wojan_shop:level": 1.0
+      },
+      "model": "wojan_shop:block/szklanka_wojanka_truskawka_4"
+    }
+  ]
 }

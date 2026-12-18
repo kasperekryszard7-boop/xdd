@@ -35,7 +35,7 @@ public class GlassActions {
 		return truskawka ? new Vector3f(0.82f, 0.14f, 0.30f) : new Vector3f(0.96f, 0.73f, 0.10f);
 	}
 
-	private static void splash(ServerLevel level, double x, double y, double z, boolean truskawka, int count, double spreadXZ, double spreadY) {
+	public static void splash(ServerLevel level, double x, double y, double z, boolean truskawka, int count, double spreadXZ, double spreadY) {
 		level.sendParticles(new DustParticleOptions(liquidColor(truskawka), 1.5f), x, y, z, count, spreadXZ, spreadY, spreadXZ, 0.0);
 	}
 
@@ -44,7 +44,7 @@ public class GlassActions {
 		level.playSound(null, x, y, z, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
 		level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.GLASS)), x, y, z, 24, 0.15, 0.15, 0.15, 0.12);
 		if (isFilled(glass))
-			splash(level, x, y, z, glass.is(WojanShopMod.SZKLANKA_TRUSKAWKA_ITEM.get()), 40, 0.35, 0.25);
+			splash(level, x, y, z, glass.is(WojanShopMod.SZKLANKA_TRUSKAWKA_ITEM.get()), 10 * SzklankaItem.getLevel(glass), 0.35, 0.25);
 	}
 
 	private static ItemStack findGlass(ServerPlayer player) {
@@ -68,7 +68,10 @@ public class GlassActions {
 		}
 		Level level = player.level();
 		ThrownGlass projectile = new ThrownGlass(level, player);
-		projectile.setItem(new ItemStack(stack.getItem(), 1));
+		ItemStack thrown = new ItemStack(stack.getItem(), 1);
+		if (stack.getTag() != null)
+			thrown.setTag(stack.getTag().copy());
+		projectile.setItem(thrown);
 		projectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, 1.4f, 1.0f);
 		level.addFreshEntity(projectile);
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.PLAYERS, 0.6f, 0.7f);

@@ -3,6 +3,10 @@ package com.wojan.shop.client;
 import com.wojan.shop.WojanShopMod;
 
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import com.wojan.shop.SzklankaItem;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
@@ -22,5 +26,15 @@ public class ClientModEvents {
 	@SubscribeEvent
 	public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
 		event.registerEntityRenderer(WojanShopMod.THROWN_GLASS.get(), ThrownItemRenderer::new);
+	}
+
+	/** Model napelnionej szklanki zalezy od poziomu (NBT Level / 4). */
+	@SubscribeEvent
+	public static void onClientSetup(FMLClientSetupEvent event) {
+		event.enqueueWork(() -> {
+			ResourceLocation level = new ResourceLocation(WojanShopMod.MODID, "level");
+			ItemProperties.register(WojanShopMod.SZKLANKA_TRUSKAWKA_ITEM.get(), level, (stack, world, entity, seed) -> SzklankaItem.getLevel(stack) / 4.0f);
+			ItemProperties.register(WojanShopMod.SZKLANKA_MULTIWITAMINA_ITEM.get(), level, (stack, world, entity, seed) -> SzklankaItem.getLevel(stack) / 4.0f);
+		});
 	}
 }

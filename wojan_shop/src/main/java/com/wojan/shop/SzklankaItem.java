@@ -1,5 +1,8 @@
 package com.wojan.shop;
 
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -9,6 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
@@ -16,7 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Pelna szklanka wojanka: mozna ja wypic albo postawic (Shift + klik). Po wypiciu zostaje pusta szklanka. */
+/** Napelniona szklanka wojanka (poziom 1-4 w NBT "Level", brak = 4): mozna ja wypic albo postawic (Shift + klik). */
 public class SzklankaItem extends BlockItem {
 	private final SzklankaWojankaBlock.Content content;
 	private final int strengthAmplifier;
@@ -29,10 +33,24 @@ public class SzklankaItem extends BlockItem {
 		this.speedAmplifier = speedAmplifier;
 	}
 
+	public static int getLevel(ItemStack stack) {
+		return stack.hasTag() && stack.getTag().contains("Level") ? Math.max(1, Math.min(4, stack.getTag().getInt("Level"))) : 4;
+	}
+
+	public static void setLevel(ItemStack stack, int level) {
+		stack.getOrCreateTag().putInt("Level", level);
+	}
+
 	@Override
 	protected BlockState getPlacementState(BlockPlaceContext context) {
 		BlockState state = super.getPlacementState(context);
-		return state == null ? null : state.setValue(SzklankaWojankaBlock.CONTENT, content);
+		return state == null ? null : state.setValue(SzklankaWojankaBlock.CONTENT, content).setValue(SzklankaWojankaBlock.LEVEL, getLevel(context.getItemInHand()));
+	}
+
+	@Override
+	public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+		super.appendHoverText(stack, level, tooltip, flag);
+		tooltip.add(Component.literal("Napelnienie: " + getLevel(stack) + "/4"));
 	}
 
 	@Override
@@ -61,7 +79,7 @@ public class SzklankaItem extends BlockItem {
 	@Override
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
 		if (!level.isClientSide)
-			WojanekItem.giveEffects(entity, strengthAmplifier, speedAmplifier);
+			WojanekItem.giveEffects(entity, strengthAmplifier, speedAmplifier, getLevel(stack) * 900);
 		if (entity instanceof Player player) {
 			player.awardStat(Stats.ITEM_USED.get(this));
 			if (player.getAbilities().instabuild)
