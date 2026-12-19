@@ -14,5 +14,6 @@
   "key.wojan_shop.zamien": "Zamień pudełko w szklankę",
   "key.wojan_shop.rzuc": "Rzuć szklankę",
   "key.wojan_shop.wylej": "Wylej wojanka ze szklanki",
-  "entity.wojan_shop.thrown_glass": "Rzucona szklanka"
+  "entity.wojan_shop.thrown_glass": "Rzucona szklanka",
+  "item.wojan_shop.mus_wojanka": "mus wojanka"
 }

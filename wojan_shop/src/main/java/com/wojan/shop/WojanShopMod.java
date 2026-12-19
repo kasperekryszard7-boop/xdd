@@ -72,6 +72,8 @@ public class WojanShopMod {
 			() -> EntityType.Builder.<ThrownGlass>of(ThrownGlass::new, MobCategory.MISC).sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10)
 					.build("thrown_glass"));
 
+	public static final RegistryObject<Item> MUS_WOJANKA = ITEMS.register("mus_wojanka", () -> new MusItem(new Item.Properties().stacksTo(16)));
+
 	public static final RegistryObject<Item> BLUZA = ITEMS.register("bluza", () -> new Item(new Item.Properties()));
 
 	public static final RegistryObject<CreativeModeTab> TAB = TABS.register("wojan_shop",
@@ -86,6 +88,7 @@ public class WojanShopMod {
 						output.accept(SZKLANKA_WOJANKA_ITEM.get());
 						output.accept(SZKLANKA_TRUSKAWKA_ITEM.get());
 						output.accept(SZKLANKA_MULTIWITAMINA_ITEM.get());
+						output.accept(MUS_WOJANKA.get());
 						output.accept(BLUZA.get());
 					}).build());
 
