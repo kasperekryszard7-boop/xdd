@@ -45,7 +45,7 @@ public class WojanShopMod {
 	public static final RegistryObject<Item> BUTELKA_KAUCYJNA_ITEM = ITEMS.register("butelka_kaucyjna",
 			() -> new BlockItem(BUTELKA_KAUCYJNA.get(), new Item.Properties()));
 
-	public static final RegistryObject<Block> WOJANEK_MULTIWITAMINA = BLOCKS.register("wojanek_multiwitamina", ButelkaKaucyjnaBlock::new);
+	public static final RegistryObject<Block> WOJANEK_MULTIWITAMINA = BLOCKS.register("wojanek_multiwitamina", WojanekMultiwitaminaBlock::new);
 
 	/** Sila X (amplifier 9) + Szybkosc IV (amplifier 3). */
 	public static final RegistryObject<Item> WOJANEK_MULTIWITAMINA_ITEM = ITEMS.register("wojanek_multiwitamina",
