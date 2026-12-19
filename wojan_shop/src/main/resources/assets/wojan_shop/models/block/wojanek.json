@@ -164,10 +164,20 @@
       ]
     },
     "thirdperson_lefthand": {
-      "translation": [
-        -0.25,
-        6,
+      "rotation": [
+        1,
+        0,
         0
+      ],
+      "translation": [
+        0,
+        2.75,
+        -2
+      ],
+      "scale": [
+        0.95,
+        1.14,
+        1
       ]
     },
     "firstperson_righthand": {
@@ -189,19 +199,19 @@
     },
     "firstperson_lefthand": {
       "rotation": [
-        0,
-        -38,
-        -1
+        -14,
+        -20,
+        3
       ],
       "translation": [
-        -1.5,
-        12.5,
-        0
+        8.75,
+        9,
+        -12
       ],
       "scale": [
-        1.32,
-        1.57,
-        1
+        1.73,
+        1.68,
+        1.44
       ]
     },
     "ground": {
