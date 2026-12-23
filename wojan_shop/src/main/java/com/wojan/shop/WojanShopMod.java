@@ -76,6 +76,7 @@ public class WojanShopMod {
 
 	public static final RegistryObject<Item> BLUZA_PTYSIA = ITEMS.register("bluza_ptysia", () -> new Item(new Item.Properties()));
 	public static final RegistryObject<Item> MASKOTKA_ROBCIA = ITEMS.register("maskotka_robcia", () -> new Item(new Item.Properties()));
+	public static final RegistryObject<Item> MASKOTKA_WOJAN = ITEMS.register("maskotka_wojan", () -> new Item(new Item.Properties()));
 
 	public static final RegistryObject<Item> BLUZA = ITEMS.register("bluza", () -> new Item(new Item.Properties()));
 
@@ -95,6 +96,7 @@ public class WojanShopMod {
 						output.accept(BLUZA.get());
 						output.accept(BLUZA_PTYSIA.get());
 						output.accept(MASKOTKA_ROBCIA.get());
+						output.accept(MASKOTKA_WOJAN.get());
 					}).build());
 
 	public WojanShopMod() {
