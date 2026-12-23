@@ -16,5 +16,6 @@ public class WojanNetwork {
 		CHANNEL.registerMessage(0, RKeyPacket.class, RKeyPacket::encode, RKeyPacket::decode, RKeyPacket::handle);
 		CHANNEL.registerMessage(1, PourPacket.class, PourPacket::encode, PourPacket::decode, PourPacket::handle);
 		CHANNEL.registerMessage(2, GlassActionPacket.class, GlassActionPacket::encode, GlassActionPacket::decode, GlassActionPacket::handle);
+		CHANNEL.registerMessage(3, SkinPacket.class, SkinPacket::encode, SkinPacket::decode, SkinPacket::handle);
 	}
 }

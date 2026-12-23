@@ -2,6 +2,7 @@ package com.wojan.shop.client;
 
 import com.wojan.shop.WojanShopMod;
 
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
@@ -15,6 +16,21 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = WojanShopMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ClientModEvents {
+	private static EntityRendererProvider.Context context;
+	private static WojanPlayerRenderer wojanRenderer;
+
+	@SubscribeEvent
+	public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
+		context = event.getContext();
+		wojanRenderer = null;
+	}
+
+	public static WojanPlayerRenderer getWojanRenderer() {
+		if (wojanRenderer == null && context != null)
+			wojanRenderer = new WojanPlayerRenderer(context);
+		return wojanRenderer;
+	}
+
 	@SubscribeEvent
 	public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
 		event.register(WojanKeys.ZAMIEN);

@@ -12,6 +12,11 @@ import com.wojan.shop.net.RKeyPacket;
 import com.wojan.shop.net.WojanNetwork;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraftforge.client.event.RenderArmEvent;
+import net.minecraftforge.client.event.RenderPlayerEvent;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
@@ -73,5 +78,45 @@ public class ClientForgeEvents {
 			if (mc.player != null && mc.screen == null)
 				WojanNetwork.CHANNEL.sendToServer(new RKeyPacket());
 		}
+	}
+
+	private static boolean rendering = false;
+
+	/** Gracze z wlaczonym skinem Wojan sa rysowani wlasnym rendererem z innym skinem. */
+	@SubscribeEvent
+	public static void onRenderPlayer(RenderPlayerEvent.Pre event) {
+		if (rendering || !SkinState.has(event.getEntity().getUUID()) || !(event.getEntity() instanceof AbstractClientPlayer player))
+			return;
+		WojanPlayerRenderer r = ClientModEvents.getWojanRenderer();
+		if (r == null)
+			return;
+		event.setCanceled(true);
+		rendering = true;
+		try {
+			r.render(player, player.getYRot(), event.getPartialTick(), event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight());
+		} finally {
+			rendering = false;
+		}
+	}
+
+	/** Reka widoczna w pierwszej osobie tez ma skin Wojan. */
+	@SubscribeEvent
+	public static void onRenderArm(RenderArmEvent event) {
+		AbstractClientPlayer player = event.getPlayer();
+		if (!SkinState.has(player.getUUID()))
+			return;
+		WojanPlayerRenderer r = ClientModEvents.getWojanRenderer();
+		if (r == null)
+			return;
+		event.setCanceled(true);
+		if (event.getArm() == HumanoidArm.RIGHT)
+			r.renderRightHand(event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), player);
+		else
+			r.renderLeftHand(event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), player);
+	}
+
+	@SubscribeEvent
+	public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+		SkinState.clear();
 	}
 }
