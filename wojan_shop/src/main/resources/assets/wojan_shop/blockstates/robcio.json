@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "wojan_shop:block/robcio"
+  },
+  "facing=east": {
+   "model": "wojan_shop:block/robcio",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "wojan_shop:block/robcio",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "wojan_shop:block/robcio",
+   "y": 270
+  }
+ }
+}
