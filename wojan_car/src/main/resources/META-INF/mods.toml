@@ -29,3 +29,10 @@ description='''Dodatek do Automobility: rama i kola Wojankowozu.'''
     versionRange="[0.4,)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.wojan_car]]
+    modId="wojan_shop"
+    mandatory=true
+    versionRange="[1.0.38,)"
+    ordering="AFTER"
+    side="BOTH"

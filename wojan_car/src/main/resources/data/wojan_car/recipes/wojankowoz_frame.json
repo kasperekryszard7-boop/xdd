@@ -3,12 +3,11 @@
   "category": "automobility:frames",
   "sortnum": 900,
   "ingredients": [
-    {"item": "minecraft:iron_block"},
-    {"item": "minecraft:lapis_block"},
-    {"item": "minecraft:glass_bottle"},
-    {"item": "minecraft:apple"},
-    {"item": "minecraft:lime_dye"},
-    {"item": "minecraft:orange_dye"}
+    {"item": "wojan_shop:wojanek_67"},
+    {"item": "wojan_shop:wojanek_nowy_malina"},
+    {"item": "wojan_shop:wojanek_nowy"},
+    [{"item": "wojan_shop:lod_67_papierek"}, {"item": "wojan_shop:lod_67"}],
+    {"item": "minecraft:chest"}
   ],
   "result": {"item": "automobility:automobile_frame", "component": "wojan_car:wojankowoz"}
 }
