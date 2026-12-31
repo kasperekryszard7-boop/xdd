@@ -19,6 +19,11 @@ jobs:
           java-version: 17
       - run: chmod +x gradlew && ./gradlew build
         working-directory: wojan_car
+      - name: Sprawdz nazwe metody kamery
+        working-directory: wojan_car
+        run: |
+          ./gradlew createSrgToMcp
+          grep -E 'm_90566_.*getMaxZoom' build/createSrgToMcp/output.srg
       - name: Test na prawdziwym serwerze Forge
         run: |
           mkdir -p server/mods && cd server

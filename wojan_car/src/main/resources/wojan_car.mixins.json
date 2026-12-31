@@ -4,5 +4,6 @@
   "package": "com.wojan.car.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": ["DriverSeatMixin"],
+  "client": ["CameraDistanceMixin"],
   "injectors": {"defaultRequire": 1}
 }
