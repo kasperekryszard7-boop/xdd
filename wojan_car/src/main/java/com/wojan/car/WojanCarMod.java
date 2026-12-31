@@ -83,7 +83,7 @@ public class WojanCarMod {
 				)));
 
 		wheel = AutomobileWheel.REGISTRY.register(new AutomobileWheel(
-				rl("wojan"), 0.7f, 0.6f,
+				rl("wojan"), 1.2f, 0.6f, // 1.2 = wjezdza na pelne bloki
 				new AutomobileWheel.WheelModel(8.53f, 8.7f, TEXTURE, WHEEL_MODEL)));
 
 		// gotowe auto w karcie kreatywnej
