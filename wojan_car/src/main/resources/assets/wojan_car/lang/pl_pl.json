@@ -1,5 +1,6 @@
 {
   "frame.wojan_car.wojankowoz": "Rama Wojankowozu",
   "wheel.wojan_car.wojan": "Koła Wojankowozu",
-  "prefab.wojan_car.wojankowoz": "Wojankowóz"
+  "prefab.wojan_car.wojankowoz": "Wojankowóz",
+  "item_group.wojan_car.wojankowoz": "Wojankowóz"
 }

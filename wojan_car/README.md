@@ -4,7 +4,7 @@ Dodaje do [Automobility](https://modrinth.com/mod/automobility) ramę i koła Wo
 
 **Instalacja:** wrzuć do folderu `mods` Automobility (wersja Forge 1.20.1) oraz `wojan_car-forge-1.20.1-1.0.0.jar`.
 
-**W grze:** gotowe auto jest w kreatywnej karcie z gotowymi autami Automobility.
+**W grze:** zakładka „Wojankowóz” w trybie kreatywnym (auto, rama, koła).
 W survivalu ramę i koła robi się na stole mechanika (Auto Mechanic Table), a składa w Automobile Assembler.
 
 **Budowanie:** `./gradlew build` w tym folderze (jar Automobility pobiera się sam z Modrinth).
