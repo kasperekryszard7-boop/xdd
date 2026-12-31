@@ -61,6 +61,7 @@ dependencies {
 
 tasks.named('jar', Jar).configure {
     manifest.attributes([
+        'MixinConfigs'          : 'wojan_car.mixins.json',
         'Specification-Title'   : mod_id,
         'Specification-Vendor'  : 'Wojan',
         'Specification-Version' : '1',

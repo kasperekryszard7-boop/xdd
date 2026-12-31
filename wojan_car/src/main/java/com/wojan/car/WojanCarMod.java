@@ -75,7 +75,7 @@ public class WojanCarMod {
 				rl("wojankowoz"), 0.7f,
 				new AutomobileFrame.FrameModel(TEXTURE, BODY_MODEL, wheelBase,
 						117, // dlugosc
-						3.5f, // wysokosc siedzenia
+						2.5f, // wysokosc siedzenia
 						50, // silnik: do tylu
 						0,  // silnik: w gore
 						60, // mocowanie z tylu
