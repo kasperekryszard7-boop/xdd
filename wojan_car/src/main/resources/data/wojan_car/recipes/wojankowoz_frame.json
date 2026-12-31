@@ -1,0 +1,14 @@
+{
+  "type": "automobility:auto_mechanic_table",
+  "category": "automobility:frames",
+  "sortnum": 900,
+  "ingredients": [
+    {"item": "minecraft:iron_block"},
+    {"item": "minecraft:lapis_block"},
+    {"item": "minecraft:glass_bottle"},
+    {"item": "minecraft:apple"},
+    {"item": "minecraft:lime_dye"},
+    {"item": "minecraft:orange_dye"}
+  ],
+  "result": {"item": "automobility:automobile_frame", "component": "wojan_car:wojankowoz"}
+}

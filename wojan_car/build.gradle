@@ -1,0 +1,76 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "${mod_id}-forge-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {}
+        server {
+            args '--nogui'
+        }
+    }
+}
+
+// Automobility nie ma publicznego mavena, wiec jar pobieramy z Modrinth do libs/
+def automobilityJar = file('libs/automobility-1.0.0.jar')
+if (!automobilityJar.exists()) {
+    def agent = ['User-Agent': 'wojan_car-build (github.com/kasperekryszard7-boop/xdd)']
+    def url = 'https://api.modrinth.com/v2/project/automobility/version?loaders=%5B%22forge%22%5D&game_versions=%5B%221.20.1%22%5D'
+    def versions = new groovy.json.JsonSlurper().parseText(new URL(url).getText(requestProperties: agent))
+    if (!versions) throw new GradleException('Nie znaleziono Automobility dla Forge 1.20.1 na Modrinth')
+    def newest = versions.max { it.date_published }
+    def jarFile = newest.files.find { it.primary } ?: newest.files[0]
+    logger.lifecycle("Pobieram Automobility ${newest.version_number}")
+    automobilityJar.parentFile.mkdirs()
+    automobilityJar.bytes = new URL(jarFile.url).getBytes(requestProperties: agent)
+}
+
+repositories {
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation fg.deobf('blank:automobility:1.0.0')
+}
+
+tasks.named('jar', Jar).configure {
+    manifest.attributes([
+        'Specification-Title'   : mod_id,
+        'Specification-Vendor'  : 'Wojan',
+        'Specification-Version' : '1',
+        'Implementation-Title'  : project.name,
+        'Implementation-Version': project.jar.archiveVersion,
+        'Implementation-Vendor' : 'Wojan'
+    ])
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

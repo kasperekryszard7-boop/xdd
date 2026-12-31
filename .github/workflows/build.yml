@@ -2,7 +2,7 @@ name: Build mod
 on:
   push:
     branches: [main]
-    paths-ignore: ['dist/**', 'dist-wojan-shop/**', 'wojan_shop/**', '.github/workflows/build-wojan-shop.yml']
+    paths-ignore: ['dist/**', 'dist-wojan-car/**', 'wojan_car/**', '.github/workflows/build-wojan-car.yml', 'dist-wojan-shop/**', 'wojan_shop/**', '.github/workflows/build-wojan-shop.yml']
   workflow_dispatch:
 permissions:
   contents: write
