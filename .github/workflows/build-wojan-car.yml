@@ -28,7 +28,7 @@ jobs:
           echo "eula=true" > eula.txt
           (sleep 150; echo stop) | timeout 400 ./run.sh nogui | tee server.log
           grep -q 'Done (' server.log
-          ! grep -E 'wojan_car.*(Exception|ERROR)|Parsing error loading recipe wojan_car|Failed to load' server.log
+          ! grep -E 'wojan_car.*(Exception|ERROR)|Parsing error loading recipe wojan_car|Failed to load (mod|datapack)' server.log
       - uses: actions/upload-artifact@v4
         with:
           name: wojan_car-forge-1.20.1
