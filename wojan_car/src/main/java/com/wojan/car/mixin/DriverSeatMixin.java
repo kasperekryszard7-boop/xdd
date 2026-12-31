@@ -1,6 +1,9 @@
 package com.wojan.car.mixin;
 
 import com.wojan.car.WojanCarMod;
+import io.github.foundationgames.automobility.automobile.AutomobileEngine;
+import io.github.foundationgames.automobility.automobile.AutomobileFrame;
+import io.github.foundationgames.automobility.automobile.AutomobileWheel;
 import io.github.foundationgames.automobility.entity.AutomobileEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
@@ -25,5 +28,13 @@ public abstract class DriverSeatMixin {
 		// w blokach: +X to lewa strona auta, -Z to do tylu
 		Vec3 seat = new Vec3(0.70, 0, -0.39).yRot((float) Math.toRadians(-car.getYRot()));
 		move.accept(passenger, passenger.getX() + seat.x, passenger.getY(), passenger.getZ() + seat.z);
+	}
+
+	/** Automobility bierze wysokosc wjazdu z rozmiaru kol; Wojankowoz ma wjezdzac na pelne bloki. */
+	@Inject(method = "setComponents", at = @At("TAIL"), remap = false)
+	private void wojanCar$climbFullBlocks(AutomobileFrame frame, AutomobileWheel wheel, AutomobileEngine engine, CallbackInfo info) {
+		if (frame.getId().equals(WojanCarMod.rl("wojankowoz"))) {
+			((AutomobileEntity) (Object) this).setMaxUpStep(1.25f);
+		}
 	}
 }
