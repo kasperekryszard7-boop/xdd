@@ -66,25 +66,25 @@ public class WojanCarMod {
 	private static void registerParts() {
 		// pozycje w pikselach (1/16 bloku): przod/tyl, lewo/prawo - zgodne z nadkolami modelu
 		WheelBase wheelBase = new WheelBase(
-				new WheelPos(14.0f, -9.9f, 1, 0, WheelEnd.FRONT, WheelSide.LEFT),
-				new WheelPos(-14.8f, -9.9f, 1, 0, WheelEnd.BACK, WheelSide.LEFT),
-				new WheelPos(14.0f, 9.9f, 1, 180, WheelEnd.FRONT, WheelSide.RIGHT),
-				new WheelPos(-14.8f, 9.9f, 1, 180, WheelEnd.BACK, WheelSide.RIGHT));
+				new WheelPos(30.4f, -21.4f, 1, 0, WheelEnd.FRONT, WheelSide.LEFT),
+				new WheelPos(-32.0f, -21.4f, 1, 0, WheelEnd.BACK, WheelSide.LEFT),
+				new WheelPos(30.4f, 21.4f, 1, 180, WheelEnd.FRONT, WheelSide.RIGHT),
+				new WheelPos(-32.0f, 21.4f, 1, 180, WheelEnd.BACK, WheelSide.RIGHT));
 
 		frame = AutomobileFrame.REGISTRY.register(new AutomobileFrame(
 				rl("wojankowoz"), 0.7f,
 				new AutomobileFrame.FrameModel(TEXTURE, BODY_MODEL, wheelBase,
-						54, // dlugosc
-						5,  // wysokosc siedzenia
-						19, // silnik: do tylu
+						117, // dlugosc
+						3.5f, // wysokosc siedzenia
+						50, // silnik: do tylu
 						0,  // silnik: w gore
-						28, // mocowanie z tylu
-						28  // mocowanie z przodu
+						60, // mocowanie z tylu
+						60  // mocowanie z przodu
 				)));
 
 		wheel = AutomobileWheel.REGISTRY.register(new AutomobileWheel(
 				rl("wojan"), 0.7f, 0.6f,
-				new AutomobileWheel.WheelModel(3.94f, 4, TEXTURE, WHEEL_MODEL)));
+				new AutomobileWheel.WheelModel(8.53f, 8.7f, TEXTURE, WHEEL_MODEL)));
 
 		// gotowe auto w karcie kreatywnej
 		prefab = new AutomobilePrefab(rl("wojankowoz"), frame, wheel, AutomobileEngine.IRON);

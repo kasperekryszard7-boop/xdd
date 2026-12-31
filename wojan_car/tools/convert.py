@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-SCALE = 0.6   # jednostki modelu -> bloki
+SCALE = 1.3   # jednostki modelu -> bloki
 ASSETS = Path(__file__).resolve().parent.parent / 'src/main/resources/assets/wojan_car'
 f = open(sys.argv[1], 'rb').read()
 n = struct.unpack('<I', f[12:16])[0]
